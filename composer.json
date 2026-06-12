@@ -1,0 +1,22 @@
+{
+    "name": "mailsender/mailsender",
+    "description": "mailsender - PHP Web Application",
+    "type": "project",
+    "authors": [
+        {
+            "name": "wayne"
+        }
+    ],
+    "require": {
+        "php": ">=7.4",
+        "phpmailer/phpmailer": "^7.1"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "src/"
+        }
+    },
+    "config": {
+        "optimize-autoloader": true
+    }
+}
