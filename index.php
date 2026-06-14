@@ -7,44 +7,16 @@ require_once __DIR__ . '/config/constants.php';
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>mailsender</title>
+  <title>Mailsender — Personalized Email Sender</title>
 
   <!-- SEO -->
-  <meta name="description" content="<!-- Add your site description here -->">
-  <meta name="robots" content="index, follow">
+  <meta name="description" content="Send personalized, branded HTML emails through your Spacemail mailbox.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0D0D0D">
 
-  <!-- Open Graph -->
-  <meta property="og:title"       content="mailsender">
-  <meta property="og:description" content="<!-- Add your site description here -->">
-  <meta property="og:image"       content="/assets/images/og/og-image.jpg">
-  <meta property="og:url"         content="https://yourdomain.com">
-  <meta property="og:type"        content="website">
-  <meta property="og:site_name"   content="mailsender">
-
-  <!-- Twitter Card -->
-  <meta name="twitter:card"        content="summary_large_image">
-  <meta name="twitter:title"       content="mailsender">
-  <meta name="twitter:description" content="<!-- Add your site description here -->">
-  <meta name="twitter:image"       content="/assets/images/og/og-image.jpg">
-
-  <!-- Theme -->
-  <meta name="theme-color" content="#ffffff">
-
-  <!-- Canonical -->
-  <link rel="canonical" href="https://yourdomain.com">
-
-  <!-- Font Preloads — update paths once you add your fonts to assets/fonts/ -->
-  <!--
-  <link rel="preload" href="/assets/fonts/YourFont-Regular.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/assets/fonts/YourFont-Bold.woff2"    as="font" type="font/woff2" crossorigin>
-  -->
-
-  <!-- Google Fonts — uncomment and replace with your chosen font -->
-  <!--
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  -->
+  <!-- General Sans (Fontshare) -->
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+  <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" rel="stylesheet">
 
   <!-- CSS -->
   <link rel="stylesheet" href="/assets/css/main.css">
@@ -54,13 +26,12 @@ require_once __DIR__ . '/config/constants.php';
 
   <!-- Phosphor Icons -->
   <script src="https://unpkg.com/@phosphor-icons/web" defer></script>
-
 </head>
 <body>
 
-  <nav    id="nav"          aria-label="Main navigation"></nav>
-  <main   id="app"          role="main"></main>
-  <footer id="site-footer"  aria-label="Site footer"></footer>
+  <div id="app"></div>
+  <div id="toast-host" class="toast-host" aria-live="polite"></div>
+  <div id="modal-root"></div>
 
   <!-- App Entry Point -->
   <script type="module" src="/assets/js/app.js"></script>

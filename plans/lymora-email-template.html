@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<!--
+================================================================================
+  LYMORA · REUSABLE EMAIL BASE TEMPLATE
+================================================================================
+
+  HOW TO USE
+  ----------
+  1. Duplicate this file for each email type (welcome, receipt, reset, etc.).
+  2. Edit only the area between CONTENT START and CONTENT END.
+  3. Keep / delete / reorder the component blocks (each is clearly commented).
+  4. Replace the {{variables}} below server-side (str_replace, Blade, etc.).
+
+  VARIABLES (replace these strings before sending)
+  ------------------------------------------------
+  {{subject}}     Email subject — also drives the <title> tag.
+  {{preheader}}   Inbox preview text (40–100 chars). Hidden in the body.
+  {{logo_url}}    Absolute https URL to the Lymora logo (PNG/JPG, ~220px wide).
+  {{first_name}}  Recipient first name (or remove for non-personalised mail).
+  {{cta_url}}     Destination for the primary button.
+  {{app_url}}     Base app URL — used to build footer links.
+  {{year}}        Current year for the copyright line.
+
+  TESTED INTENT
+  -------------
+  - 600px fixed width with Outlook ghost-table centering.
+  - System font stack (SF / Segoe / Roboto) + optional Inter web font.
+  - Light + dark mode (prefers-color-scheme).
+  - Fully fluid / single-column on mobile via one media query.
+  - Bulletproof VML button for Outlook (Windows).
+================================================================================
+-->
+<html xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" lang="en" dir="ltr">
+
+<head>
+	<meta charset="utf-8">
+	<title>{{subject}}</title>
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<!-- Tell clients we support both schemes so they don't force-invert -->
+	<meta name="color-scheme" content="light dark">
+	<meta name="supported-color-schemes" content="light dark">
+
+	<!--[if mso]>
+	<xml><o:OfficeDocumentSettings><o:PixelsPerInch>96</o:PixelsPerInch><o:AllowPNG/></o:OfficeDocumentSettings></xml>
+	<![endif]-->
+
+	<!-- Optional web font: loads on Apple Mail / some mobile clients; everyone
+	     else falls back to the system stack below, which is intentional. -->
+	<!--[if !mso]><!-->
+	<link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" rel="stylesheet">
+	<!--<![endif]-->
+
+	<style>
+		/* ---------- Resets ---------- */
+		html, body { margin: 0 !important; padding: 0 !important; height: 100% !important; width: 100% !important; }
+		* { -ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%; }
+		table, td { mso-table-lspace: 0pt !important; mso-table-rspace: 0pt !important; border-collapse: collapse !important; }
+		img { -ms-interpolation-mode: bicubic; border: 0; height: auto; line-height: 100%; outline: none; text-decoration: none; }
+		a { text-decoration: none; }
+		p { margin: 0; }
+
+		/* Stop iOS auto-linking dates/addresses with ugly blue text */
+		a[x-apple-data-detectors] { color: inherit !important; text-decoration: none !important; font-size: inherit !important; font-family: inherit !important; font-weight: inherit !important; line-height: inherit !important; }
+		#MessageViewBody a { color: inherit; text-decoration: none; }
+
+		/* Outlook.com / Gmail bullet padding */
+		.list-block ul { padding-left: 22px; margin: 0; }
+		.list-block li { margin: 0 0 8px 0; }
+
+		/* ---------- Responsive (mobile) ---------- */
+		@media only screen and (max-width: 620px) {
+			.email-container { width: 100% !important; }
+			.fluid { width: 100% !important; max-width: 100% !important; }
+			.px { padding-left: 24px !important; padding-right: 24px !important; }
+			.card-px { padding-left: 24px !important; padding-right: 24px !important; }
+			.stack-col { display: block !important; width: 100% !important; max-width: 100% !important; }
+			.stack-gap { height: 16px !important; line-height: 16px !important; font-size: 16px !important; }
+			.h1 { font-size: 26px !important; line-height: 1.25 !important; }
+			.h2 { font-size: 20px !important; line-height: 1.3 !important; }
+			.btn-fluid a { display: block !important; width: 100% !important; text-align: center !important; }
+			.center-mobile { text-align: center !important; }
+		}
+
+		/* ---------- Dark mode ---------- */
+		@media (prefers-color-scheme: dark) {
+			body, .bg-page { background-color: #0b0d12 !important; }
+			.card { background-color: #14171d !important; }
+			.callout { background-color: #1b1f27 !important; }
+			.text-heading, .h1, .h2 { color: #f3f5f8 !important; }
+			.text-body { color: #b8bdc8 !important; }
+			.text-muted { color: #636363 !important; }
+			.divider td { border-top-color: #2a2f3a !important; }
+			.logo-dark { display: block !important; max-height: none !important; }
+			.logo-light { display: none !important; }
+			.footer-link { color: #b8bdc8 !important; }
+		}
+	</style>
+</head>
+
+<!-- bgcolor + style for max client coverage -->
+<body class="bg-page" style="margin:0; padding:0; width:100%; background-color:#F8F7F5;">
+
+	<!-- ============ PREHEADER (hidden inbox preview) ============ -->
+	<div style="display:none; max-height:0; overflow:hidden; mso-hide:all; font-size:1px; line-height:1px; color:#F8F7F5; opacity:0;">
+		{{preheader}}
+		&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;
+	</div>
+
+	<!-- Outer wrapper -->
+	<table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0" class="bg-page" style="background-color:#F8F7F5;">
+		<tr>
+			<td align="center" style="padding:24px 12px;">
+
+				<!-- Outlook ghost table to lock 600px width -->
+				<!--[if mso]><table role="presentation" width="600" align="center" border="0" cellpadding="0" cellspacing="0"><tr><td><![endif]-->
+
+				<table role="presentation" width="600" border="0" cellpadding="0" cellspacing="0" class="email-container" style="width:600px; max-width:600px; margin:0 auto;">
+
+					<!-- ======================= HEADER / LOGO ======================= -->
+					<tr>
+						<td align="center" style="padding:8px 0 28px 0;">
+							<!-- Light-mode logo -->
+							<img src="{{logo_url}}" width="110" alt="Lymora" class="logo-light" style="display:block; width:110px; max-width:110px; height:auto;">
+							<!-- Optional: swap a white-on-transparent logo in dark mode.
+							     Point the src below at a light version, or delete this img. -->
+							<!--[if !mso]><!-->
+							<img src="{{logo_url}}" width="110" alt="Lymora" class="logo-dark" style="display:none; width:110px; max-width:110px; height:auto;">
+							<!--<![endif]-->
+						</td>
+					</tr>
+
+					<!-- ======================= MAIN CARD ======================= -->
+					<tr>
+						<td class="card card-px" style="background-color:#ffffff; border-radius:8px; padding:40px 44px;">
+
+							<!-- ============================================================
+							     CONTENT START  ·  edit everything between these markers
+							     ============================================================ -->
+
+							<!-- COMPONENT · EYEBROW LABEL (optional, small uppercase tag) -->
+							<table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0">
+								<tr>
+									<td class="text-muted center-mobile" style="font-family:'General Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif; font-size:12px; font-weight:600; letter-spacing:1.5px; text-transform:uppercase; color:#636363; padding-bottom:14px;">
+										Lymora
+									</td>
+								</tr>
+							</table>
+
+							<!-- COMPONENT · H1 HEADING -->
+							<table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0">
+								<tr>
+									<td class="text-heading h1 center-mobile" style="font-family:'General Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif; font-size:30px; font-weight:700; line-height:1.25; letter-spacing:-0.6px; color:#1A1A1A; padding-bottom:14px;">
+										Welcome to Lymora, {{first_name}}.
+									</td>
+								</tr>
+							</table>
+
+							<!-- COMPONENT · LEAD PARAGRAPH -->
+							<table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0">
+								<tr>
+									<td class="text-body center-mobile" style="font-family:'General Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif; font-size:16px; font-weight:400; line-height:1.6; color:#4a4a4a; padding-bottom:8px;">
+										Your account is live. Browse plans, order your course materials, and access everything you need to study smarter — all in one place.
+									</td>
+								</tr>
+							</table>
+
+							<!-- COMPONENT · DIVIDER -->
+							<table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0" class="divider">
+								<tr>
+									<td style="padding:28px 0;">
+										<table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0">
+											<tr><td style="border-top:1px solid #ECEAE6; font-size:1px; line-height:1px;">&nbsp;</td></tr>
+										</table>
+									</td>
+								</tr>
+							</table>
+
+							<!-- COMPONENT · H2 SUBHEADING -->
+							<table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0">
+								<tr>
+									<td class="text-heading h2 center-mobile" style="font-family:'General Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif; font-size:22px; font-weight:600; line-height:1.3; letter-spacing:-0.3px; color:#1A1A1A; padding-bottom:14px;">
+										What you get
+									</td>
+								</tr>
+							</table>
+
+							<!-- COMPONENT · BULLET LIST -->
+							<table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0" class="list-block">
+								<tr>
+									<td class="text-body" style="font-family:'General Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif; font-size:16px; font-weight:400; line-height:1.5; color:#4a4a4a;">
+										<ul>
+											<li>Course materials for your exact department and level</li>
+											<li>Past questions, lecture notes, and study guides</li>
+											<li>Instant access via Google Drive — no downloads, no hassle</li>
+											<li>Priority support whenever you need it</li>
+										</ul>
+									</td>
+								</tr>
+							</table>
+
+							<!-- COMPONENT · DIVIDER -->
+							<table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0" class="divider">
+								<tr>
+									<td style="padding:28px 0;">
+										<table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0">
+											<tr><td style="border-top:1px solid #ECEAE6; font-size:1px; line-height:1px;">&nbsp;</td></tr>
+										</table>
+									</td>
+								</tr>
+							</table>
+
+							<!-- COMPONENT · H2 + BODY -->
+							<table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0">
+								<tr>
+									<td class="text-heading h2 center-mobile" style="font-family:'General Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif; font-size:22px; font-weight:600; line-height:1.3; letter-spacing:-0.3px; color:#1A1A1A; padding-bottom:12px;">
+										Getting started
+									</td>
+								</tr>
+								<tr>
+									<td class="text-body center-mobile" style="font-family:'General Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif; font-size:16px; font-weight:400; line-height:1.6; color:#4a4a4a;">
+										Log in to your dashboard to choose a plan and order your materials. If you didn't create this account, you can safely ignore this email.
+									</td>
+								</tr>
+							</table>
+
+							<!-- COMPONENT · PRIMARY BUTTON (bulletproof, Outlook-safe) -->
+							<table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0" class="btn-fluid">
+								<tr>
+									<td align="left" class="center-mobile" style="padding:28px 0 4px 0;">
+										<!--[if mso]>
+										<v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" xmlns:w="urn:schemas-microsoft-com:office:word" href="{{cta_url}}" style="height:48px;v-text-anchor:middle;width:230px;" arcsize="50%" fillcolor="#1A1A1A" stroke="f">
+										<center style="color:#ffffff;font-family:Arial,sans-serif;font-size:16px;font-weight:bold;">Go to Your Dashboard</center>
+										</v:roundrect>
+										<![endif]-->
+										<!--[if !mso]><!-->
+										<a href="{{cta_url}}" target="_blank" style="background-color:#1A1A1A; border-radius:30px; color:#ffffff; display:inline-block; font-family:'General Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif; font-size:16px; font-weight:600; line-height:48px; text-align:center; text-decoration:none; padding:0 30px; mso-hide:all;">Go to Your Dashboard</a>
+										<!--<![endif]-->
+									</td>
+								</tr>
+							</table>
+
+							<!-- ===============================================================
+							     OPTIONAL COMPONENTS  ·  delete the ones you don't need.
+							     These blocks are live (not commented out) because they contain
+							     working Outlook conditional tags. Never paste a block like this
+							     inside a normal HTML comment, or those conditionals will close
+							     the comment early and leak raw markup into the email body.
+							     =============================================================== -->
+
+							<!-- COMPONENT · DIVIDER -->
+							<table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0" class="divider">
+								<tr>
+									<td style="padding:28px 0;">
+										<table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0">
+											<tr><td style="border-top:1px solid #ECEAE6; font-size:1px; line-height:1px;">&nbsp;</td></tr>
+										</table>
+									</td>
+								</tr>
+							</table>
+
+							<!-- COMPONENT · CALLOUT / INFO BOX -->
+							<table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0">
+								<tr>
+									<td class="callout" style="background-color:#F8F7F5; border-radius:8px; padding:18px 22px;">
+										<table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0">
+											<tr>
+												<td class="text-body" style="font-family:'General Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif; font-size:15px; line-height:1.55; color:#4a4a4a;">
+													<span style="color:#1A1A1A; font-weight:600;">Tip:</span> use this box for a note, receipt detail, verification code, or anything worth highlighting.
+												</td>
+											</tr>
+										</table>
+									</td>
+								</tr>
+							</table>
+
+							<!-- COMPONENT · TWO-COLUMN FEATURE ROW (stacks on mobile) -->
+							<table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0">
+								<tr>
+									<td style="padding-top:28px;">
+										<!--[if mso]><table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0"><tr><td width="50%" valign="top" style="padding-right:12px;"><![endif]-->
+										<div class="stack-col" style="display:inline-block; width:48%; min-width:200px; max-width:240px; vertical-align:top;">
+											<table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0">
+												<tr><td class="text-heading" style="font-family:'General Sans',-apple-system,'Segoe UI',Roboto,Arial,sans-serif; font-size:16px; font-weight:600; color:#1A1A1A; padding-bottom:6px;">Browse plans</td></tr>
+												<tr><td class="text-body" style="font-family:'General Sans',-apple-system,'Segoe UI',Roboto,Arial,sans-serif; font-size:15px; line-height:1.55; color:#4a4a4a;">Pick the materials that match your department and level.</td></tr>
+											</table>
+										</div>
+										<!--[if mso]></td><td width="50%" valign="top" style="padding-left:12px;"><![endif]-->
+										<div class="stack-col stack-gap" style="display:inline-block; width:48%; min-width:200px; max-width:240px; vertical-align:top;">
+											<table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0">
+												<tr><td class="text-heading" style="font-family:'General Sans',-apple-system,'Segoe UI',Roboto,Arial,sans-serif; font-size:16px; font-weight:600; color:#1A1A1A; padding-bottom:6px;">Track orders</td></tr>
+												<tr><td class="text-body" style="font-family:'General Sans',-apple-system,'Segoe UI',Roboto,Arial,sans-serif; font-size:15px; line-height:1.55; color:#4a4a4a;">Follow every order from your dashboard in real time.</td></tr>
+											</table>
+										</div>
+										<!--[if mso]></td></tr></table><![endif]-->
+									</td>
+								</tr>
+							</table>
+
+							<!-- ============================================================
+							     CONTENT END
+							     ============================================================ -->
+
+						</td>
+					</tr>
+
+					<!-- ======================= REPLY STRIP ======================= -->
+					<tr>
+						<td style="padding:20px 0;">
+							<table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0">
+								<tr>
+									<td class="callout text-heading" align="center" style="background-color:#F8F7F5; border-radius:8px; padding:16px 24px; font-family:'General Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif; font-size:15px; line-height:1.5; color:#1A1A1A;">
+										If you have questions, just hit reply — we're here to help.
+									</td>
+								</tr>
+							</table>
+						</td>
+					</tr>
+
+					<!-- ======================= FOOTER ======================= -->
+					<tr>
+						<td class="px" style="padding:24px 20px 8px 20px;">
+							<table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0">
+								<tr>
+									<td class="text-muted" align="center" style="font-family:'General Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif; font-size:13px; line-height:1.7; color:#636363;">
+										You received this email because you created a Lymora account.<br>
+										<br>
+										<a href="{{app_url}}/profile" target="_blank" class="footer-link" style="color:#636363; text-decoration:none; font-weight:600;">Manage Preferences</a>
+										&nbsp;·&nbsp;
+										<a href="{{app_url}}/contact" target="_blank" class="footer-link" style="color:#636363; text-decoration:none; font-weight:600;">Help Centre</a>
+										&nbsp;·&nbsp;
+										<a href="{{app_url}}/terms" target="_blank" class="footer-link" style="color:#636363; text-decoration:none; font-weight:600;">Terms of Use</a>
+										<br><br>
+										&copy; {{year}} Lymora. All rights reserved.
+									</td>
+								</tr>
+							</table>
+						</td>
+					</tr>
+
+				</table>
+
+				<!--[if mso]></td></tr></table><![endif]-->
+
+			</td>
+		</tr>
+	</table>
+
+</body>
+</html>

@@ -1,7 +1,27 @@
-/* animations.css — Keyframes, Transitions & Motion
- * Owns: @keyframes definitions, animation utility classes
- * Rule: always wrap new animations in prefers-reduced-motion guard
+/* animations.css — keyframes + motion utilities
+ * Rule: motion is wrapped by the prefers-reduced-motion guard below.
  */
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.fade-in { animation: fade-in 0.3s ease forwards; }
+.fade-up { animation: fade-up 0.45s ease forwards; }
+
+/* Reveal-on-scroll: start hidden, .is-visible (set by IntersectionObserver) reveals. */
+.reveal { opacity: 0; transform: translateY(16px); transition: opacity 0.5s ease, transform 0.5s ease; }
+.reveal.is-visible { opacity: 1; transform: translateY(0); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
@@ -9,12 +29,5 @@
     animation-iteration-count: 1      !important;
     transition-duration:       0.01ms !important;
   }
+  .reveal { opacity: 1; transform: none; }
 }
-
-/* Example — uncomment and customise:
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(8px); }
-  to   { opacity: 1; transform: translateY(0);   }
-}
-.fade-in { animation: fadeIn 0.3s ease forwards; }
-*/
